@@ -1,0 +1,15 @@
+We are looking for a Python Developer.
+
+Requirements:
+
+Python
+SQL
+Machine Learning
+NLP
+Docker
+Git
+Scikit-learn
+
+The candidate should have experience
+in developing software applications
+and working with machine learning models.

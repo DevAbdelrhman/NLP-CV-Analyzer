@@ -1,0 +1,21 @@
+PDF
+ ↓
+Text Extraction
+ ↓
+NLTK
+ ↓
+Tokenization
+ ↓
+Stopword Removal
+ ↓
+Lemmatization
+ ↓
+TF-IDF
+ ↓
+Cosine Similarity
+ ↓
+Skill Extraction
+ ↓
+Job Matching
+ ↓
+Final Score
