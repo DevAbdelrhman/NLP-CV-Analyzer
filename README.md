@@ -144,7 +144,3 @@ Missing Skills:
 - This is a lightweight academic/portfolio NLP project focused on document matching.
 - The skill extraction logic relies on a predefined dictionary and is best suited for common technical terms.
 - The project is currently CLI-based and does not include a web UI or database.
-
-## License
-
-This project is provided for educational and demonstration purposes.
