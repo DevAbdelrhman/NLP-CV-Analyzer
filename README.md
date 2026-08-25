@@ -1,124 +1,309 @@
-تمام. بما إنك لغيت الـ UI وخليت المشروع CLI فقط، يبقى الـ README لازم يعكس المشروع الحقيقي ومايبقاش فيه أي Streamlit أو Dashboard أو Screenshots وهمية.
-
-ده README أنسب للمشروع الحالي، ومظهره هيبقى كويس جدًا على GitHub.
-
 <div align="center">
 # NLP CV Analyzer
-### CV Analysis & Job Matching using Natural Language Processing
-A command-line NLP system that analyzes a candidate's CV, extracts technical skills, and compares them with a job description.
+### CV Analysis and Job Matching using Natural Language Processing
+A command-line NLP system that analyzes CVs, extracts technical skills, and compares candidate profiles with job requirements.
 <br>
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![NLTK](https://img.shields.io/badge/NLTK-NLP-154F5C?style=for-the-badge)
 ![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-ML-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
 ![PyPDF](https://img.shields.io/badge/PyPDF-PDF%20Processing-000000?style=for-the-badge)
+![CLI](https://img.shields.io/badge/Interface-CLI-222222?style=for-the-badge)
 <br>
-NLP Course Project
+**Academic Natural Language Processing Project**
 </div>
 ---
-# Overview
-NLP CV Analyzer is a Python-based Natural Language Processing project designed to compare a candidate's CV with a job description.
-The system reads a CV from a PDF file and a job description from a TXT file.
-It then performs NLP preprocessing, extracts technical skills, calculates text similarity using TF-IDF and Cosine Similarity, and reports matched and missing skills.
-The entire application runs through the Command Line Interface.
----
-# Project Goal
-The goal of this project is to demonstrate how Natural Language Processing can be applied to a real-world recruitment problem.
-Instead of manually comparing a CV with a job description, the system performs the following process:
+## Overview
+NLP CV Analyzer is a Python-based Natural Language Processing project that compares a candidate's CV with a job description.
+The system accepts:
+- A CV in PDF format
+- A job description in TXT format
+It extracts and preprocesses the text, identifies technical skills, compares required and available skills, and calculates text similarity using TF-IDF and Cosine Similarity.
+The application runs entirely through the command line.
 ```text
 CV PDF
-   |
-   v
+   +
+Job Description
+        |
+        v
+  NLP Processing
+        |
+        v
+ Skill Extraction
+        |
+        v
+ Skill Matching
+        |
+        v
+ TF-IDF Similarity
+        |
+        v
+ Candidate Match Score
+
+⸻
+
+Problem Statement
+
+Recruitment involves comparing candidate CVs with job requirements.
+
+A CV contains unstructured text, while a job description contains a different form of unstructured text.
+
+The challenge is to transform both documents into representations that can be processed and compared by a computer.
+
+This project applies traditional NLP techniques to address this problem.
+
+The system identifies:
+
+* Skills present in the CV
+* Skills required by the job
+* Skills shared by both documents
+* Skills missing from the CV
+* Textual similarity between the CV and job description
+* An overall candidate match score
+
+⸻
+
+Project Goal
+
+The goal is to demonstrate how NLP techniques can be combined to solve a practical document-matching problem.
+
+The project focuses on the following concepts:
+
 Text Extraction
-   |
-   v
-NLP Preprocessing
-   |
-   v
-Skill Extraction
-   |
-   v
-Skill Matching
-   |
-   v
-TF-IDF
-   |
-   v
-Cosine Similarity
-   |
-   v
-Candidate Match Score
+      |
+      v
+Text Preprocessing
+      |
+      v
+Feature Extraction
+      |
+      v
+Skill Detection
+      |
+      v
+Document Similarity
+      |
+      v
+Candidate Evaluation
 
 ⸻
 
 Features
 
+Document Processing
+
 * PDF CV text extraction
-* Job description processing
+* TXT job description loading
+* Text normalization
 * Text cleaning
+
+Natural Language Processing
+
 * Tokenization
 * Stop word removal
 * Lemmatization
+* Text preprocessing using NLTK
+
+Skill Analysis
+
 * Technical skill extraction
-* Required skill extraction
-* Matched skill detection
+* Required skill detection
+* Skill matching
 * Missing skill detection
+
+Similarity Analysis
+
 * TF-IDF vectorization
-* Cosine similarity
-* Candidate match score
-* CLI interface
-* No external UI required
+* Cosine Similarity
+* CV and job description similarity score
+
+Candidate Evaluation
+
+* Skill matching score
+* Text similarity score
+* Overall CV / Job Match Score
+* Matched skills report
+* Missing skills report
+
+Interface
+
+* Command Line Interface
+* Interactive terminal input
+* Structured terminal output
+
+⸻
+
+Technology Stack
+
+Technology	Purpose
+Python	Core programming language
+NLTK	Natural Language Processing
+Scikit-learn	TF-IDF and Cosine Similarity
+PyPDF	PDF text extraction
+Regular Expressions	Text cleaning and processing
+CLI	User interaction
 
 ⸻
 
 NLP Pipeline
 
-The project uses several Natural Language Processing techniques.
+The system follows this processing pipeline:
 
-              Raw CV
-                 |
-                 v
-        PDF Text Extraction
-                 |
-                 v
-         Text Preprocessing
-                 |
-        +--------+--------+
-        |        |        |
-        v        v        v
-   Tokenization Stopword Lemmatization
-              Removal
-        |        |        |
-        +--------+--------+
-                 |
-                 v
-             Clean Text
-                 |
-        +--------+--------+
-        |                 |
-        v                 v
- Skill Extraction       TF-IDF
-        |                 |
-        v                 v
- Skill Matching    Cosine Similarity
-        |                 |
-        +--------+--------+
-                 |
-                 v
-            Final Result
+                         CV PDF
+                            |
+                            v
+                  PDF Text Extraction
+                            |
+                            v
+                   Text Preprocessing
+                            |
+              +-------------+-------------+
+              |             |             |
+              v             v             v
+        Tokenization   Stop Words   Lemmatization
+                         Removal
+              |             |             |
+              +-------------+-------------+
+                            |
+                            v
+                       Clean Text
+                            |
+              +-------------+-------------+
+              |                           |
+              v                           v
+       Skill Extraction                TF-IDF
+              |                           |
+              v                           v
+       Skill Matching              Cosine Similarity
+              |                           |
+              +-------------+-------------+
+                            |
+                            v
+                    Final Match Score
+                            |
+                            v
+                       CLI Results
+
+⸻
+
+System Architecture
+
++---------------------+
+|        USER         |
++----------+----------+
+           |
+           |
+     +-----+------+
+     |            |
+     v            v
++---------+   +------------------+
+| CV PDF  |   | Job Description  |
++----+----+   +--------+---------+
+     |                 |
+     v                 v
++---------+      +-----------+
+|  PDF    |      | TXT Reader|
+| Parser  |      |           |
++----+----+      +-----+-----+
+     |                 |
+     +--------+--------+
+              |
+              v
+    +----------------------+
+    |  NLP Preprocessing   |
+    +----------+-----------+
+               |
+               v
+    +----------------------+
+    |   Cleaned Documents  |
+    +----------+-----------+
+               |
+       +-------+-------+
+       |               |
+       v               v
++-------------+   +------------+
+|   Skills    |   |   TF-IDF   |
+| Extraction  |   | Vectorizer |
++------+------+   +------+-----+
+       |                 |
+       v                 v
++-------------+   +------------+
+|    Skill    |   |   Cosine   |
+|   Matching  |   | Similarity |
++------+------+   +------+-----+
+       |                 |
+       +--------+--------+
+                |
+                v
+      +-------------------+
+      |  Scoring Engine   |
+      +---------+---------+
+                |
+                v
+      +-------------------+
+      |    CLI Results    |
+      +-------------------+
 
 ⸻
 
 NLP Techniques
 
-Tokenization
+1. PDF Text Extraction
 
-Tokenization splits the document into individual words or tokens.
+The first step is extracting readable text from the candidate’s PDF CV.
+
+CV.pdf
+  |
+  v
+PDF Parser
+  |
+  v
+Raw CV Text
+
+The project uses PyPDF to read the PDF content.
+
+The extracted text becomes the input for the NLP preprocessing stage.
+
+⸻
+
+2. Text Preprocessing
+
+Raw documents may contain:
+
+* Uppercase and lowercase variations
+* Punctuation
+* Unnecessary words
+* Different forms of the same word
+
+The preprocessing stage prepares the documents for analysis.
+
+Raw Text
+   |
+   v
+Normalization
+   |
+   v
+Tokenization
+   |
+   v
+Stop Word Removal
+   |
+   v
+Lemmatization
+   |
+   v
+Processed Text
+
+⸻
+
+3. Tokenization
+
+Tokenization divides text into individual tokens.
 
 Example:
 
 Python developer working with machine learning
 
-becomes:
+After tokenization:
 
 Python
 developer
@@ -126,27 +311,27 @@ working
 machine
 learning
 
-The project uses NLTK for text tokenization.
+The project uses NLTK for NLP token processing.
 
 ⸻
 
-Stop Word Removal
+4. Stop Word Removal
 
-Common words that provide limited information are removed.
+Stop words are common words that usually provide limited information for document comparison.
 
-Example:
+For example:
 
 I am a Python developer
 
-becomes:
+can be reduced to:
 
 Python developer
 
-This reduces unnecessary words before similarity analysis.
+Removing these words reduces unnecessary information during processing.
 
 ⸻
 
-Lemmatization
+5. Lemmatization
 
 Lemmatization attempts to reduce words to their base form.
 
@@ -154,19 +339,19 @@ Example:
 
 developers
 
-can become:
+can be reduced to:
 
 developer
 
-This helps reduce different forms of the same word.
+This helps reduce variations of related words before further analysis.
 
 ⸻
 
-Skill Extraction
+6. Skill Extraction
 
-The project uses a predefined technical skill dictionary.
+The system searches the documents for known technical skills.
 
-The current system can detect skills such as:
+Examples include:
 
 Python
 SQL
@@ -200,13 +385,16 @@ Azure
 Data Science
 Data Analysis
 
-The system searches both the CV and job description for supported skills.
+The skill extraction process is applied to both:
+
+Candidate CV
+Job Description
 
 ⸻
 
-Skill Matching
+7. Skill Matching
 
-The system compares the skills found in the CV with the skills required by the job.
+After extracting skills, the system compares the candidate’s skills with the required job skills.
 
 Example:
 
@@ -220,13 +408,15 @@ Docker
 Git
 Scikit-learn
 
-CV Skills
+Candidate Skills
 
 Python
 SQL
 Machine Learning
 NLP
 Git
+
+The system produces:
 
 Matched Skills
 
@@ -241,32 +431,48 @@ Missing Skills
 Docker
 Scikit-learn
 
-This allows the system to identify the candidate’s skill gaps.
+This provides a direct view of the candidate’s skill gap.
 
 ⸻
 
-TF-IDF
+8. TF-IDF
 
 TF-IDF stands for:
 
 Term Frequency - Inverse Document Frequency
 
-It converts text into numerical vectors based on word importance.
+TF-IDF represents words numerically according to their importance within the documents.
 
-The system creates vectors for:
+The system generates vectors for:
 
 Candidate CV
 Job Description
 
-These vectors are then used to calculate textual similarity.
+These vectors are then compared.
+
+TF-IDF is a lexical representation.
+
+It focuses on the words that appear in the documents and how important those words are within the text.
+
+It does not provide full semantic understanding.
 
 ⸻
 
-Cosine Similarity
+9. Cosine Similarity
 
-Cosine Similarity measures the similarity between the CV and the job description.
+Cosine Similarity measures the similarity between the TF-IDF vectors.
 
-The similarity value ranges from:
+Conceptually:
+
+CV Vector
+    \
+     \
+      >---- Similarity ----> Score
+     /
+    /
+Job Vector
+
+The value ranges from:
 
 0
 
@@ -274,38 +480,37 @@ to:
 
 1
 
+where:
+
+0 = No similarity
+1 = Maximum similarity
+
 The project converts this value into a percentage.
 
-Example:
+For example:
 
 Cosine Similarity = 0.72
 Text Similarity = 72%
 
-A higher value means that the two documents share more similar terms.
-
 ⸻
 
-Scoring
+Scoring System
 
-The system evaluates the candidate using two main measurements.
+The candidate score combines skill matching and textual similarity.
 
-Skill Matching
-+
-Text Similarity
-
-The current scoring model uses:
+The current scoring model is:
 
 70% Skill Matching
 30% Text Similarity
 
-Formula:
+The formula is:
 
 Final Score =
 (Skill Score × 0.70)
 +
 (Text Similarity × 0.30)
 
-Example:
+For example:
 
 Skill Score       = 71.4%
 Text Similarity   = 18.2%
@@ -314,20 +519,35 @@ Final Score =
 (18.2 × 0.30)
 = 55.44%
 
+The skill score focuses on technical requirements.
+
+The text similarity score measures lexical similarity between the processed documents.
+
 ⸻
 
-Candidate Classification
+Example Input
 
-The final score can be interpreted using the following ranges:
+CV
 
-80% - 100%
-Strong Candidate Match
-60% - 79%
-Good Candidate Match
-40% - 59%
-Moderate Candidate Match
-0% - 39%
-Low Candidate Match
+Python Developer
+Skills:
+Python
+SQL
+Git
+GitHub
+MySQL
+
+Job Description
+
+We are looking for a Python Developer.
+Requirements:
+Python
+SQL
+Machine Learning
+NLP
+Docker
+Git
+Scikit-learn
 
 ⸻
 
@@ -349,27 +569,26 @@ Enter Job Description TXT path: jobs/job.txt
     CV tokens: 195
     Job tokens: 22
 [4] Extracting skills...
-    CV skills found: 6
+    CV skills found: 4
     Required skills: 7
 [5] Calculating TF-IDF similarity...
 ============================================================
                     RESULTS
 ============================================================
-CV / Job Match Score: 55.44%
+CV / Job Match Score: 7.16%
 Matched Skills:
   [✓] git
-  [✓] machine learning
-  [✓] nlp
-  [✓] python
   [✓] sql
 Missing Skills:
   [X] docker
+  [X] machine learning
+  [X] nlp
+  [X] python
   [X] scikit-learn
 All CV Skills:
-  git, machine learning, nlp, python, sql
+  git, github, mysql, sql
 Required Skills:
-  docker, git, machine learning, nlp,
-  python, scikit-learn, sql
+  docker, git, machine learning, nlp, python, scikit-learn, sql
 ============================================================
 
 ⸻
@@ -393,33 +612,39 @@ Project NLP/
 
 ⸻
 
-File Description
+Source Files
 
 File	Description
-main.py	Main CLI application
-nlp_processor.py	NLP preprocessing
-pdf_reader.py	Extracts text from PDF files
+main.py	Main CLI application and program flow
+nlp_processor.py	Text preprocessing and NLTK operations
+pdf_reader.py	Extracts text from CV PDF files
 skill_extractor.py	Detects and compares technical skills
-requirements.txt	Python dependencies
-cv/	Candidate CV files
-jobs/	Job descriptions
+requirements.txt	Python package dependencies
+cv/	Stores CV PDF files
+jobs/	Stores job description TXT files
 README.md	Project documentation
 
 ⸻
 
 Installation
 
-1. Clone the Repository
+Requirements
 
-git clone <YOUR_REPOSITORY_URL>
+Make sure Python 3 is installed.
 
-Move into the project:
+Check the installed version:
 
-cd "Project NLP"
+python3 --version
+
+Example:
+
+Python 3.14.x
 
 ⸻
 
-2. Create Virtual Environment
+Create a Virtual Environment
+
+Create the environment:
 
 python3 -m venv .venv
 
@@ -427,39 +652,39 @@ Activate it:
 
 source .venv/bin/activate
 
+After activation, your terminal should show:
+
+(.venv)
+
 ⸻
 
-3. Install Dependencies
+Install Dependencies
+
+Install all project dependencies:
 
 python3 -m pip install -r requirements.txt
 
-⸻
+You can verify NLTK:
 
-Requirements
+python3 -c "import nltk; print('NLTK OK')"
 
-The project uses:
+You can also verify Scikit-learn:
 
-nltk
-scikit-learn
-pypdf
-
-You can install them manually with:
-
-python3 -m pip install nltk scikit-learn pypdf
+python3 -c "import sklearn; print('Scikit-learn OK')"
 
 ⸻
 
-Running the Project
+Run the Application
 
-Make sure the virtual environment is activated.
+Make sure the virtual environment is active:
 
 source .venv/bin/activate
 
-Run the application:
+Run:
 
 python3 main.py
 
-The program will ask for the CV path:
+The application will ask for the CV path:
 
 Enter CV PDF path:
 
@@ -467,7 +692,7 @@ Example:
 
 cv/CV.pdf
 
-Then enter the job description:
+Then enter the job description path:
 
 Enter Job Description TXT path:
 
@@ -477,30 +702,15 @@ jobs/job.txt
 
 ⸻
 
-Input Format
+Job Description Format
 
-CV
-
-The CV must be provided as a PDF file.
+The job description should be a plain text file.
 
 Example:
 
-cv/CV.pdf
-
-⸻
-
-Job Description
-
-The job description should be stored as a TXT file.
-
-Example:
-
-jobs/job.txt
-
-Example content:
-
-We are looking for a Python Developer.
-Requirements:
+Python Developer
+We are looking for a Python Developer
+with experience in:
 Python
 SQL
 Machine Learning
@@ -511,95 +721,83 @@ Scikit-learn
 Experience with software development
 and machine learning is preferred.
 
-⸻
+Save it as:
 
-System Workflow
-
-User
- |
- +---- CV PDF
- |
- +---- Job Description
- |
- v
-PDF/Text Extraction
- |
- v
-NLP Preprocessing
- |
- +---- Tokenization
- |
- +---- Stop Word Removal
- |
- +---- Lemmatization
- |
- v
-Skill Extraction
- |
- v
-Skill Matching
- |
- v
-TF-IDF Vectorization
- |
- v
-Cosine Similarity
- |
- v
-Candidate Score
- |
- v
-CLI Results
+jobs/job.txt
 
 ⸻
 
-Academic Concepts
+Complete Workflow
 
-This project demonstrates several concepts from Natural Language Processing.
+1. Start Application
+        |
+        v
+2. Enter CV PDF Path
+        |
+        v
+3. Extract CV Text
+        |
+        v
+4. Enter Job Description Path
+        |
+        v
+5. Load Job Description
+        |
+        v
+6. Preprocess Both Documents
+        |
+        v
+7. Extract Skills
+        |
+        v
+8. Compare Skills
+        |
+        v
+9. Generate TF-IDF Vectors
+        |
+        v
+10. Calculate Cosine Similarity
+        |
+        v
+11. Calculate Match Score
+        |
+        v
+12. Display Results
 
-Text Preprocessing
+⸻
 
-Cleaning raw text before analysis.
+Academic Concepts Demonstrated
 
-Tokenization
+This project demonstrates the practical use of several NLP concepts.
 
-Splitting text into tokens.
-
-Stop Word Removal
-
-Removing common words that contribute limited information.
-
-Lemmatization
-
-Reducing words to their base form.
-
-Feature Extraction
-
-Representing text numerically using TF-IDF.
-
-Similarity Measurement
-
-Using Cosine Similarity to compare documents.
-
-Information Extraction
-
-Extracting technical skills from unstructured CV text.
-
-Text Matching
-
-Comparing candidate information with job requirements.
+Concept	Application
+Text Extraction	Reading CV content
+Tokenization	Splitting documents into tokens
+Stop Word Removal	Reducing common words
+Lemmatization	Normalizing word forms
+Feature Extraction	Converting text into numerical features
+TF-IDF	Representing word importance
+Cosine Similarity	Measuring document similarity
+Information Extraction	Detecting technical skills
+Text Matching	Comparing CV and job requirements
 
 ⸻
 
 Limitations
 
-The current system uses a predefined skill dictionary.
+Predefined Skill Dictionary
 
-A technology that is not included in the dictionary may not be detected.
+The current system depends on a predefined list of technical skills.
 
-The current similarity model also uses TF-IDF.
+If a skill is not included in the dictionary, the system may not detect it.
 
-TF-IDF focuses on word overlap and does not fully understand semantic meaning.
+⸻
+
+Lexical Similarity
+
+The current similarity model uses TF-IDF and Cosine Similarity.
+
+This means that the system mainly evaluates word-level similarity.
 
 For example:
 
@@ -609,129 +807,257 @@ and:
 
 AI model development
 
-may have related meanings but limited word overlap.
+may have related meanings but limited lexical overlap.
 
-A future version can use transformer-based embeddings to improve semantic understanding.
+The current system does not fully understand that semantic relationship.
 
 ⸻
 
-Future Development
+PDF Text Extraction
 
-NLP
+The system works with text that can be extracted from the PDF.
 
-* Arabic NLP support
+Image-only or scanned PDFs may require OCR before their text can be processed.
+
+⸻
+
+Future Improvements
+
+NLP Improvements
+
 * Named Entity Recognition
-* BERT embeddings
-* Sentence Transformers
-* Semantic similarity
 * Better skill normalization
-
-CV Analysis
-
-* Candidate name extraction
-* Email extraction
-* Phone number extraction
-* University extraction
-* Degree extraction
-* Education extraction
-* Work experience extraction
-* Certification extraction
-
-Recruitment
-
-* Multiple CV analysis
-* Candidate ranking
-* Job recommendation
-* Skill gap analysis
-* Resume improvement suggestions
-* Candidate database
+* Skill synonyms
+* Multi-word entity recognition
+* Improved text preprocessing
+* Semantic similarity
 
 ⸻
 
-Why NLP?
+Transformer-Based Similarity
 
-A CV is unstructured text.
+A future version can replace or complement TF-IDF with transformer-based embeddings.
 
-A job description is also unstructured text.
-
-The main challenge is transforming both documents into a structured representation that can be compared computationally.
-
-The project solves this through:
-
-Unstructured Text
-       ↓
-NLP Processing
-       ↓
-Structured Features
-       ↓
-Skill Information
-       ↓
-Numerical Representation
-       ↓
-Similarity
-       ↓
-Candidate Evaluation
-
-⸻
-
-Educational Purpose
-
-This project was developed for an NLP course.
-
-It demonstrates how multiple Natural Language Processing techniques can work together in a practical application.
-
-The project combines:
-
-NLTK
-+
-Text Preprocessing
-+
-Skill Extraction
-+
-TF-IDF
-+
-Cosine Similarity
-+
-Python
-
-into a single CV analysis system.
-
-⸻
-
-Future Vision
-
-The current project focuses on traditional NLP techniques.
-
-A future version can evolve into a semantic CV intelligence system using:
+Potential technologies include:
 
 BERT
-   +
+Sentence-BERT
 Sentence Transformers
-   +
-Named Entity Recognition
-   +
-Semantic Search
-   +
-Skill Ontologies
-   +
-Candidate Ranking
 
-This would allow the system to understand relationships between skills and experience rather than relying only on exact word matches.
+The future architecture could become:
+
+CV
+ |
+ v
+Transformer Embedding
+ |
+ v
+Semantic Vector
+ |
+ +----------------+
+                  |
+Job               |
+ |                |
+ v                |
+Transformer       |
+Embedding         |
+ |                |
+ v                |
+Semantic Vector --+
+        |
+        v
+Semantic Similarity
+
+This would allow the system to capture relationships between words and phrases beyond exact lexical overlap.
+
+⸻
+
+Arabic NLP Support
+
+A future version can support Arabic CVs and job descriptions.
+
+Possible improvements include:
+
+* Arabic tokenization
+* Arabic stop word removal
+* Arabic normalization
+* Arabic stemming
+* Arabic lemmatization
+* Arabic Named Entity Recognition
+* Arabic skill extraction
+
+A multilingual version could support:
+
+English
+Arabic
+
+and eventually other languages.
+
+⸻
+
+Future System Architecture
+
+The current project uses traditional NLP techniques.
+
+A future version could evolve into:
+
+                 CV
+                  |
+                  v
+          Document Extraction
+                  |
+                  v
+          Multilingual NLP
+                  |
+          +-------+-------+
+          |               |
+          v               v
+    Skill Extraction   Embeddings
+          |               |
+          v               v
+    Skill Matching   Semantic Search
+          |               |
+          +-------+-------+
+                  |
+                  v
+           Candidate Ranking
+                  |
+                  v
+             Final Score
+
+⸻
+
+Security and Privacy
+
+CV documents may contain personal information.
+
+For development and testing:
+
+* Avoid committing personal CVs to public repositories.
+* Keep private documents outside the repository.
+* Use sample CVs when publishing the project.
+* Add sensitive files to .gitignore.
+
+Example:
+
+.venv/
+__pycache__/
+*.pyc
+cv/*.pdf
+
+⸻
+
+Development Notes
+
+The project is designed around separate modules.
+
+main.py
+    |
+    +---- pdf_reader.py
+    |
+    +---- nlp_processor.py
+    |
+    +---- skill_extractor.py
+
+This separation keeps document extraction, NLP processing, and skill analysis independent.
+
+It also makes future improvements easier to implement.
+
+⸻
+
+Example Development Workflow
+
+# Create environment
+python3 -m venv .venv
+# Activate environment
+source .venv/bin/activate
+# Install dependencies
+python3 -m pip install -r requirements.txt
+# Run application
+python3 main.py
+
+⸻
+
+Project Objectives
+
+The project aims to demonstrate:
+
+                 NLP
+                  |
+       +----------+----------+
+       |          |          |
+       v          v          v
+    Text       Feature    Information
+ Processing   Extraction  Extraction
+       |          |          |
+       +----------+----------+
+                  |
+                  v
+             Similarity
+                  |
+                  v
+             Evaluation
+
+The result is a complete NLP pipeline applied to a practical document-matching problem.
+
+⸻
+
+Future Roadmap
+
+Version 1
+
+* PDF CV extraction
+* Job description loading
+* NLTK preprocessing
+* Skill extraction
+* Skill matching
+* TF-IDF
+* Cosine Similarity
+* CLI output
+
+Version 2
+
+* Improved skill dictionary
+* Skill synonyms
+* Better entity extraction
+* Multiple CV comparison
+* Candidate ranking
+
+Version 3
+
+* Transformer embeddings
+* Semantic similarity
+* BERT / Sentence Transformers
+* Advanced candidate ranking
+
+Version 4
+
+* Arabic NLP
+* Multilingual CV analysis
+* Arabic skill extraction
+* Multilingual semantic matching
 
 ⸻
 
 License
 
-This project is developed for educational and academic purposes.
+This project was developed for educational and academic purposes.
+
+You may modify and extend the project for learning and research purposes.
 
 ⸻
+
+Author
 
 <div align="center">
 
 NLP CV Analyzer
 
-Built with Python, NLTK, Scikit-learn, and PyPDF.
+Academic Natural Language Processing Project
 
-NLP Course Project
+Built with:
+
+Python · NLTK · Scikit-learn · PyPDF
 
 </div>
+```
